@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_admine/admine_main.css">
+     <link rel="stylesheet" href="../style_admine/staff_mgmt.css">
+ </head>
+
+  <body>
+     <header class="admin-navbar">
+        <div class="nav-brand">
+            <h2>جامعة السناني - لوحة المدير</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="admine_main.html">📊 لوحة الإحصائيات</a></li>
+                <li><a href="staff_mgmt.html"class="active">👥 إدارة الموظفين </a></li>
+                <li><a href="student_portal_settings.html"> 🎓 اعدادات واجهة الطالب </a></li>
+                <li><a href="admine_reports.html">📈 التقارير</a></li>
+            </ul>
+        </nav>
+        <div class="user-controls">
+            <span class="user-name"> مرحباً، د. زين السناني </span>
+            <a href="../index.html" class="btn-logout">تسجيل الخروج</a>
+        </div>
+    </header>
+ 
+    <main class="main-container">
+        <div class="page-header">
+            <h1>👥 إدارة حسابات وموظفي القبول</h1>
+            <p>إضافة موظفين جديد لشؤون الطلاب وإدارة حساباتهم وصلاحيات الدخول للنظام</p>
+        </div>
+
+        <section class="card-section">
+            <div class="card-header">
+                <h3>➕ إضافة موظف جديد للنظام</h3>
+            </div>
+            <form class="add-staff-form" id="staffForm">
+                <div class="form-field">
+                    <label for="staff-name">اسم الموظف الكامل</label>
+                    <input type="text" id="staff-name" name="name" placeholder="أدخل الاسم الرباعي" required>
+                </div>
+                <div class="form-field">
+                    <label for="staff-email">البريد الإلكتروني / اسم المستخدم</label>
+                    <input type="email" id="staff-email" name="email" placeholder="example@alsinani.edu" required>
+                </div>
+                <div class="form-field">
+                    <label for="staff-code">رمز الدخول</label>
+                    <input type="text" id="staff-code" name="code" placeholder="مثل 1101" required>
+                </div>
+                <button type="submit" class="btn-submit-staff">إضافة الموظف</button>
+            </form>
+        </section>
+
+        <section class="card-section">
+            <div class="card-header">
+                <h3>📋 قائمة الموظفين وتجميد / حذف الحسابات</h3>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>الموظف</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>رمز الدخول</th>
+                        <th>حالة الحساب</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+            </table>
+        </section>
+    </main>
+<!--
+    <script>
+        const storedAdminName2 = sessionStorage.getItem('adminName');
+        const adminNameLabel = document.querySelector('.user-name');
+        if (storedAdminName2) {
+            adminNameLabel.textContent = `مرحباً، ${storedAdminName2}`;
+        }
+
+        const staffForm = document.getElementById('staffForm');
+        const staffTableBody = document.getElementById('staffTableBody');
+
+        async function loadStaff() {
+            try {
+                const response = await fetch('/api/admin/officers');
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'فشل في جلب الموظفين');
+
+                staffTableBody.innerHTML = (result.officers || []).map((officer) => `
+                    <tr>
+                        <td>${officer.name}</td>
+                        <td>${officer.email}</td>
+                        <td>${officer.code}</td>
+                        <td><span class="badge ${officer.status === 'active' ? 'status-active' : 'status-offline'}">${officer.status === 'active' ? 'نشط' : 'متوقف'}</span></td>
+                        <td class="action-buttons">
+                            <button class="btn-edit" data-action="toggle" data-id="${officer.id}">${officer.status === 'active' ? 'تجميد' : 'تفعيل'}</button>
+                            <button class="btn-delete" data-action="delete" data-id="${officer.id}">حذف</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+                staffTableBody.innerHTML = '<tr><td colspan="5">تعذر تحميل الموظفين</td></tr>';
+            }
+        }
+
+        staffForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(staffForm);
+            const payload = {
+                name: formData.get('name').trim(),
+                email: formData.get('email').trim(),
+                code: formData.get('code').trim()
+            };
+
+            try {
+                const response = await fetch('/api/admin/officers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'فشل في إضافة الموظف');
+                }
+
+                alert('تم إضافة الموظف بنجاح');
+                staffForm.reset();
+                loadStaff();
+            } catch (error) {
+                alert(error.message || 'حدث خطأ أثناء إضافة الموظف');
+            }
+        });
+
+        document.addEventListener('click', async (event) => {
+            const button = event.target.closest('button');
+            if (!button) return;
+
+            const { action, id } = button.dataset;
+            if (!id) return;
+
+            if (action === 'delete') {
+                if (!confirm('هل تريد حذف هذا الموظف؟')) return;
+                const response = await fetch(`/api/admin/officers/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if (response.ok) {
+                    alert('تم حذف الموظف');
+                    loadStaff();
+                } else {
+                    alert(result.message || 'فشل حذف الموظف');
+                }
+            }
+
+            if (action === 'toggle') {
+                const row = button.closest('tr');
+                const status = row.querySelector('.badge').textContent.trim() === 'نشط' ? 'inactive' : 'active';
+                const response = await fetch(`/api/admin/officers/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    alert('تم تحديث حالة الموظف');
+                    loadStaff();
+                } else {
+                    alert(result.message || 'فشل تحديث حالة الموظف');
+                }
+            }
+        });
+
+        loadStaff();
+    </script>
+-->
+    <script src="../js_admine/staff_mgmt.js"></script>
+</body>
+</html>

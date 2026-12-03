@@ -1,0 +1,6 @@
+#Node.js استبعاد ملفات حزم 
+node_modules/
+#المحليةيVS Code  استبعاد اعدادات محرر 
+.vscode/
+
+.env/

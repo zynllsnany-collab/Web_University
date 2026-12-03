@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_admine/admine_main.css">
+ </head>
+
+ <body>
+    <header class="admin-navbar">
+        <div class="nav-brand">
+            <h2>جامعة السناني - لوحة المدير</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="admine_main.html"class="active">📊 لوحة الإحصائيات</a></li>
+                <li><a href="staff_mgmt.html">👥 إدارة الموظفين </a></li>
+                <li><a href="student_portal_settings.html"> 🎓 اعدادات واجهة الطالب </a></li>
+                <li><a href="admine_reports.html">📈 التقارير</a></li>
+            </ul>
+        </nav>
+        <div class="user-controls">
+            <span class="user-name"> مرحباً، د. زين السناني </span>
+            <a href="../index.html" class="btn-logout">تسجيل الخروج</a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="page-header">
+            <h1>📊 الإحصائيات العامة للنظام</h1>
+            <p>متابعة لحظية لشؤون القبول والتسجيل، أداء الموظفين، ونشاط النظام</p>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-title">إجمالي طلبات التقديم</span>
+                    <span class="stat-value" id="totalApplications">0</span>
+                    <span class="stat-sub text-green">إجمالي الطلبات المسجلة</span>
+                </div>
+                <div class="stat-icon icon-blue">📝</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-title">الطلبات المقبولة</span>
+                    <span class="stat-value" id="acceptedApplications">0</span>
+                    <span class="stat-sub text-green" id="acceptedRate">0% من الإجمالي</span>
+                </div>
+                <div class="stat-icon icon-green">✅</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-title">طلبات قيد التدقيق</span>
+                    <span class="stat-value" id="pendingApplications">0</span>
+                    <span class="stat-sub text-orange">تحتاج معالجة الموظفين</span>
+                </div>
+                <div class="stat-icon icon-orange">⏳</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span class="stat-title">الطلبات المرفوضة</span>
+                    <span class="stat-value" id="rejectedApplications">0</span>
+                    <span class="stat-sub text-red" id="rejectedRate">0% من الإجمالي</span>
+                </div>
+                <div class="stat-icon icon-red">❌</div>
+            </div>
+        </section>
+
+        <div class="charts-row">
+            <section class="card-section flex-1">
+                <div class="card-header">
+                    <h3>🏛️ توزيع الطلبات حسب الكليات</h3>
+                </div>
+                <div class="progress-list" id="collegeSummaryList"></div>
+            </section>
+
+            <section class="card-section flex-1">
+                <div class="card-header">
+                    <h3>🎓 أحدث الطلبات المسجلة</h3>
+                </div>
+                <div class="progress-list" id="latestApplicationsList"></div>
+            </section>
+        </div>
+
+        <section class="card-section">
+            <div class="card-header">
+                <h3>👥 قائمة الموظفين المسجلين</h3>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>اسم الموظف</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>رمز الدخول</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="adminOfficersTableBody"></tbody>
+            </table>
+        </section>
+    </main>
+<!--
+    <script>
+        const adminGreeting = document.querySelector('.user-name');
+        const storedAdminName = sessionStorage.getItem('adminName');
+        if (storedAdminName) {
+            adminGreeting.textContent = `مرحباً، ${storedAdminName}`;
+        }
+
+        const totalApplications = document.getElementById('totalApplications');
+        const acceptedApplications = document.getElementById('acceptedApplications');
+        const pendingApplications = document.getElementById('pendingApplications');
+        const rejectedApplications = document.getElementById('rejectedApplications');
+        const acceptedRate = document.getElementById('acceptedRate');
+        const rejectedRate = document.getElementById('rejectedRate');
+        const collegeSummaryList = document.getElementById('collegeSummaryList');
+        const latestApplicationsList = document.getElementById('latestApplicationsList');
+        const adminOfficersTableBody = document.getElementById('adminOfficersTableBody');
+
+        function percent(value, total) {
+            if (!total) return '0%';
+            return `${Math.round((value / total) * 100)}%`;
+        }
+
+        function renderCollegeSummary(applications) {
+            const grouped = applications.reduce((acc, item) => {
+                acc[item.college] = (acc[item.college] || 0) + 1;
+                return acc;
+            }, {});
+
+            const entries = Object.entries(grouped).slice(0, 4);
+            const total = applications.length || 1;
+
+            if (!entries.length) {
+                collegeSummaryList.innerHTML = '<p class="empty-state">لا توجد بيانات كليات حتى الآن.</p>';
+                return;
+            }
+
+            collegeSummaryList.innerHTML = entries.map(([college, count], index) => {
+                const width = Math.max(10, Math.round((count / total) * 100));
+                const colors = ['bar-blue', 'bar-green', 'bar-orange', 'bar-purple'];
+                return `
+                    <div class="progress-item">
+                        <div class="item-info">
+                            <span>${college}</span>
+                            <span class="count">${count} طلب (${percent(count, total)})</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar ${colors[index % colors.length]}" style="width: ${width}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLatestApplications(applications) {
+            if (!applications.length) {
+                latestApplicationsList.innerHTML = '<p class="empty-state">لا توجد طلبات جديدة.</p>';
+                return;
+            }
+
+            latestApplicationsList.innerHTML = applications.map((application) => `
+                <div class="progress-item">
+                    <div class="item-info">
+                        <span>${application.name}</span>
+                        <span class="count">${application.college} · ${application.status}</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar bar-teal" style="width: 75%;"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadSummary() {
+            try {
+                const summaryResponse = await fetch('/api/admin/summary');
+                const summaryResult = await summaryResponse.json();
+                if (!summaryResponse.ok) {
+                    throw new Error(summaryResult.message || 'فشل في جلب البيانات');
+                }
+
+                const applicationsResponse = await fetch('/api/officer/applications?status=all');
+                const applicationsResult = await applicationsResponse.json();
+                const applications = applicationsResult.applications || [];
+
+                totalApplications.textContent = summaryResult.total;
+                acceptedApplications.textContent = summaryResult.accepted;
+                pendingApplications.textContent = summaryResult.pending;
+                rejectedApplications.textContent = summaryResult.rejected;
+                acceptedRate.textContent = `${percent(summaryResult.accepted, summaryResult.total)} من الإجمالي`;
+                rejectedRate.textContent = `${percent(summaryResult.rejected, summaryResult.total)} من الإجمالي`;
+
+                renderCollegeSummary(applications);
+                renderLatestApplications(summaryResult.latest || []);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        async function loadOfficers() {
+            try {
+                const response = await fetch('/api/admin/officers');
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error('فشل في تحميل الموظفين');
+                }
+
+                adminOfficersTableBody.innerHTML = (result.officers || []).map((officer) => `
+                    <tr>
+                        <td>${officer.name}</td>
+                        <td>${officer.email}</td>
+                        <td>${officer.code}</td>
+                        <td><span class="badge ${officer.status === 'active' ? 'status-active' : 'status-offline'}">${officer.status === 'active' ? 'نشط' : 'متوقف'}</span></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        loadSummary();
+        loadOfficers();
+    </script>
+-->
+
+<script src="../js_admine/admine_main.js"></script>
+ </body>
+</html>

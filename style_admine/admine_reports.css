@@ -1,0 +1,197 @@
+/* ===================================================
+   تنسيقات صفحة التقارير والاستعلامات
+   =================================================== */
+
+.report-results-block {
+    break-inside: avoid;
+}
+
+.report-results-form {
+    margin: 0;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.report-summary {
+    margin: 10px 0 15px;
+    color: #0f172a;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.main-container {
+    width: 94%;
+    max-width: 1200px;
+    margin: 25px auto 40px;
+}
+
+.page-header h1 {
+    font-size: 1.45rem;
+    margin: 0 0 4px 0;
+    color: #0f172a;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 0.88rem;
+    margin: 0 0 25px 0;
+}
+
+.card-section {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.card-header h3 {
+    margin: 0 0 18px 0;
+    color: #0f172a;
+    font-size: 1.05rem;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+/* توزيع عناصر النموذج في شبكة متناسقة */
+.report-filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.form-group select,
+.form-group input {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    outline: none;
+    background-color: #f8fafc;
+    transition: all 0.2s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: #0284c7;
+    background-color: #ffffff;
+}
+
+/* تنسيق أزرار التصدير والطباعة */
+.export-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-export {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn-export:active {
+    transform: scale(0.98);
+}
+
+.btn-pdf {
+    background-color: #dc2626;
+    color: white;
+}
+.btn-pdf:hover { background-color: #b91c1c; }
+
+.btn-show-report {
+    background-color: #0f766e;
+    color: white;
+}
+.btn-show-report:hover { background-color: #115e59; }
+
+.btn-excel {
+    background-color: #16a34a;
+    color: white;
+}
+.btn-excel:hover { background-color: #15803d; }
+
+.btn-print {
+    background-color: #0284c7;
+    color: white;
+}
+.btn-print:hover { background-color: #0369a1; }
+
+/* كروت ملخص التقارير البيانية */
+.reports-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.summary-card h4 {
+    margin: 0 0 8px 0;
+    color: #1e293b;
+    font-size: 0.98rem;
+}
+
+.summary-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+@media print {
+    .admin-navbar,
+    .page-header,
+    .report-filter-form,
+    .report-print-actions,
+    .btn-export,
+    .btn-save,
+    .btn-print {
+        display: none !important;
+    }
+
+    .report-results-block {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+
+    body {
+        background: white !important;
+    }
+}

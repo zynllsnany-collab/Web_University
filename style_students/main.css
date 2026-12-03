@@ -1,0 +1,251 @@
+/* الصفحة الرئيسيه للموقع كامل */
+
+.div{
+    width: 30%;
+    padding: 30PX;
+    border: 3PX solid rgb(197, 201, 232);
+    border-radius: 18PX;
+    background-color: rgb(189, 215, 238);
+    margin: 100PX auto;
+    text-align: center;
+    line-height: 0.3;
+
+}
+
+button{
+    width: 90%  !important;
+    padding-left: 100px;
+    line-height: 1;
+    margin-bottom: 10PX;
+    background-color: rgb(121, 160, 177);
+    color: black;
+    padding: 10px 0;
+    border: 2px solid rgb(232, 224, 224);
+    border-radius: 15%;
+    cursor:pointer;
+    font-size: 20px;
+    box-sizing: border-box;
+
+}
+
+/*لون الزر عند وضع الؤشر عليه */
+button:hover{
+    background-color: rgb(116, 116, 131);
+}
+
+
+/*  الصفحة الرئيسيه لطالب فقط */
+
+body{
+    padding-top: 70px;
+}
+
+.nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgb(12, 89, 157);
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgb(57, 7, 235);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.nav .nav_link{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav .nav_link a{
+    width: 90px;
+    padding-left: 50px;
+    border: 1px solid black;
+    border-radius: 20px;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    color: whitesmoke;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+nav .nav_link a:hover{
+    background-color:  black;
+}
+.nav .nav_link a.active {
+    background-color: black;
+    color: whitesmoke;
+    font-weight: bold;
+}
+
+#z{
+    text-align: center;
+}
+
+
+.hero{
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: black;
+    padding: 0 20px;
+
+    width: 50%;
+    border: 3PX solid rgb(197, 201, 232);
+    border-radius: 18PX;
+    background-color: rgb(206, 213, 238);
+    margin: 100PX auto;
+}
+
+.hero-content h1{
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero-content p{
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 25px;
+    line-height: 1.9;
+}
+
+.btn-primary{
+    background-color: rgb(60, 60, 156);
+    color: whitesmoke;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    border: 2px solid black;
+    border-radius: 10px;
+    transition: background 0.3s;
+    display:inline-block ;
+}
+
+.btn-primary:hover{
+    background-color: blueviolet;
+}
+
+.steps-section{
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.steps-section h2{
+    margin-bottom: 40px;
+    color: black;
+}
+
+.steps-container{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap:wrap;
+}
+
+.steps-card{
+    background: rgb(206, 213, 238);
+    padding: 55px;
+    border-radius: 8px;
+    width: 250px;
+    box-shadow: 0 4px 6px rgb(95, 104, 226);
+    text-align: center;
+}
+
+.steps-num{
+    background-color: rgb(181, 181, 241);
+    color: blue;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.za{
+    background-color:  rgb(206, 213, 238);
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgb(76, 188, 232);
+    border-right: 6px solid rgb(49, 49, 165);
+    text-align: center;
+}
+
+.card{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card h3{
+    color: black;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.dates{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgb(129, 155, 231);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.date-box{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.date-box .lable{
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: black ;
+}
+
+.date-box .date{
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: black ;
+}
+
+.divider{
+    color: black;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.status{
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.status{
+    background-color: rgb(133, 212, 163);
+    color: black;
+}

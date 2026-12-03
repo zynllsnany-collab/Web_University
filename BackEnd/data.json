@@ -1,0 +1,78 @@
+{
+  "officers": [
+    {
+      "id": 1,
+      "name": "أحمد علي",
+      "email": "ahmed@university.edu",
+      "code": "1101",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "سارة محمد",
+      "email": "sara@university.edu",
+      "code": "2202"
+    },
+    {
+      "id": 3,
+      "name": "خالد ياسين",
+      "email": "khalid@university.edu",
+      "code": "3303"
+    }
+  ],
+  "admin": [
+    {
+      "id": 1,
+      "name": "زين السناني",
+      "email": "admin@university.edu",
+      "code": "2026"
+    }
+  ],
+  "applications": [
+    {
+      "id": 1789585391619,
+      "name": "??????",
+      "college": "???? ???????",
+      "major": "?????",
+      "grade": 95,
+      "status": "pending",
+      "date": "2026/09/16"
+    },
+    {
+      "id": 1,
+      "name": "زين السناني",
+      "college": "كلية الهندسة",
+      "major": "تقنية معلومات",
+      "grade": 92.5,
+      "status": "pending",
+      "date": "2026/09/12"
+    },
+    {
+      "id": 2,
+      "name": "سارة أحمد علي",
+      "college": "كلية الهندسة",
+      "major": "الهندسة المدنية",
+      "grade": 88,
+      "status": "accepted",
+      "date": "2026/09/11"
+    },
+    {
+      "id": 3,
+      "name": "خالد عمر باوزير",
+      "college": "كلية العلوم الإدارية",
+      "major": "إدارة أعمال",
+      "grade": 68.5,
+      "status": "rejected",
+      "date": "2026/09/10"
+    },
+    {
+      "id": 4,
+      "name": "محمد علي سالم",
+      "college": "كلية الطب",
+      "major": "طب بشري",
+      "grade": 90,
+      "status": "accepted",
+      "date": "2026/09/14"
+    }
+  ]
+}

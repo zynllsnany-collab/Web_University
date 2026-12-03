@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    
+ <head> 
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_students/main.css">
+     <link rel="stylesheet" href="..//style_students/colleges.css">
+ </head>
+ <body>
+
+     <header>
+        <nav class="nav">
+            <ul class="nav_link">
+                <li><a href="students_main.html">  الرئيسية </a> </li>
+                <li><a href="log_in.html"> التسجيل </a>  </li>
+                <li><a href="colleges.html"class="active"> الكليات</a> </li>
+                <li><a href="inquiry.html"> الاستعلام</a>  </li>
+                <li><a href="about.html"> حول </a>       </li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+<section class="hero-section">
+    <div class="z">
+       <h1 class="hero-title">مرحباً بك في جامعة السناني</h1>
+         <p class="hero-description">
+        هذه نبذة بسيطة عن جميع الكليات والتخصصات المتاحة لدينا للتسجيل للعام الأكاديمي الحالي.<br>
+         <strong id="dollarRateText">سعر صرف الدولار لجميع التخصصات :850</strong>
+     </p>
+      <h2>استكشف الكليات </h2>
+   </div>
+</section>
+
+<div id="collegeContent"></div>
+<!--
+<script>
+const defaultCollegeConfig = {
+  dollarRate: 850,
+  colleges: {
+    engineering: { label: 'كلية الهندسة', majors: ['هندسة مدنية', 'هندسة معمارية', 'هندسة كهربائية', 'تقنية معلومات', 'أمن سيبراني'] },
+    medicine: { label: 'كلية الطب', majors: ['طب بشري', 'طب أسنان', 'صيدلة'] },
+    business: { label: 'كلية العلوم الإدارية', majors: ['إدارة أعمال', 'محاسبة', 'التسويق الرقمي'] }
+  }
+};
+
+function buildCollegeCard(key, college) {
+  const majors = (college.majors || []).map((major) => `
+    <div class="major-branch">
+      <div class="major-card">${major}</div>
+      <div class="details-list">
+        <div class="detail-item">عدد السنوات: ${major.includes('هندسة') ? 4 : 4}</div>
+        <div class="detail-item">سعر السنة: ${Math.round((defaultCollegeConfig.dollarRate * (major.includes('طب') ? 3 : major.includes('هندسة') ? 2 : 1))) / 1}$</div>
+        <div class="detail-item">الأقساط: 4</div>
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="college-tree">
+      <div class="college-title">${college.label || key}</div>
+      <div class="majors-wrapper">${majors}</div>
+    </div>
+  `;
+}
+
+async function loadCollegeConfig() {
+  try {
+    const response = await fetch('/api/config');
+    if (!response.ok) throw new Error('Failed');
+    const result = await response.json();
+    const config = result.config || defaultCollegeConfig;
+    const rate = config.dollarRate || 850;
+    document.getElementById('dollarRateText').textContent = `سعر صرف الدولار لجميع التخصصات :${rate}`;
+    const content = document.getElementById('collegeContent');
+    content.innerHTML = Object.entries(config.colleges || {}).map(([key, college]) => buildCollegeCard(key, college)).join('');
+    localStorage.setItem('universityAdmissionConfig', JSON.stringify(config));
+  } catch (error) {
+    const saved = JSON.parse(localStorage.getItem('universityAdmissionConfig') || JSON.stringify(defaultCollegeConfig));
+    document.getElementById('dollarRateText').textContent = `سعر صرف الدولار لجميع التخصصات :${saved.dollarRate || 850}`;
+    const content = document.getElementById('collegeContent');
+    content.innerHTML = Object.entries(saved.colleges || {}).map(([key, college]) => buildCollegeCard(key, college)).join('');
+  }
+}
+
+loadCollegeConfig();
+setInterval(loadCollegeConfig, 15000);
+</script>
+-->
+<script src="../js_students/colleges.js"></script>
+
+ </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

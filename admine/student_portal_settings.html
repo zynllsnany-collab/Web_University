@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_admine/admine_main.css">
+     <link rel="stylesheet" href="../style_admine/student_portal_settings.css">
+ </head>
+
+  <body>
+
+     <!-- الشريط العلوي الثابت للمدير -->
+    <header class="admin-navbar">
+        <div class="nav-brand">
+            <h2>جامعة السناني - لوحة المدير</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="admine_main.html">📊 لوحة الإحصائيات</a></li>
+                <li><a href="staff_mgmt.html">👥 إدارة الموظفين </a></li>
+                <li><a href="student_portal_settings.html"class="active"> 🎓 اعدادات واجهة الطالب  </a></li>
+                <li><a href="admine_reports.html">📈 التقارير</a></li>
+            </ul>
+        </nav>
+        <div class="user-controls">
+           <span class="user-name"> مرحباً، د. زين السناني </span>
+            <a href="../index.html" class="btn-logout">تسجيل الخروج</a>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-container">
+
+        <div class="page-header">
+            <h1>🎓 إعدادات واجهة الطالب والقبول</h1>
+            <p>التحكم الكامل بمواعيد القبول، هيكل الكليات والتخصصات والأسعار، ومحتوى صفحة (حول الجامعة)</p>
+        </div>
+
+        <!-- 1. التحكم بمواعيد القبول والتسجيل (حسب الصورة الأولى) -->
+        <section class="card-section">
+            <div class="card-header">
+                <h3>📅 ضبط مواعيد القبول والتسجيل للعام الدراسي الجديد</h3>
+            </div>
+            <form class="settings-form" id="admissionDatesForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">تاريخ بدء القبول</label>
+                        <input type="date" id="start-date" value="2026-08-15">
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">تاريخ إنتهاء القبول</label>
+                        <input type="date" id="end-date" value="2026-10-10">
+                    </div>
+                    <div class="form-group">
+                        <label for="enroll-status">حالة التسجيل الحالية</label>
+                        <select id="enroll-status">
+                            <option value="active" selected>التسجيل متاح حالياً</option>
+                            <option value="closed">التسجيل مغلق</option>
+                            <option value="upcoming">قريباً (لم يبدأ بعد)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-save">حفظ مواعيد القبول</button>
+            </form>
+        </section>
+
+        <!-- 2. إدارة الكليات والتخصصات والأسعار وسعر الصرف (حسب الصورة الثانية) -->
+        <section class="card-section">
+            <div class="card-header">
+                <h3>🏛️ إعدادات الكليات والتخصصات والرسوم الدراسية</h3>
+            </div>
+            <form class="settings-form mb-20" id="dollarRateForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dollar-rate">سعر صرف الدولار لجميع التخصصات ($)</label>
+                        <input type="number" id="dollar-rate" value="850" min="1" placeholder="مثال: 850">
+                    </div>
+                    <div class="form-group align-end">
+                        <button type="submit" class="btn-save">تحديث سعر الصرف</button>
+                    </div>
+                </div>
+            </form>
+
+            <h4 class="sub-title">إضافة / تعديل تخصص أكاديمي:</h4>
+            <form class="settings-form" id="collegeMajorForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="college-name">الكلية</label>
+                        <select id="college-name">
+                            <option value="engineering">كلية الهندسة</option>
+                            <option value="medicine">كلية الطب</option>
+                            <option value="business">كلية العلوم الإدارية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="college-custom-name">اسم كلية جديدة (اختياري)</label>
+                        <input type="text" id="college-custom-name" placeholder="إذا أردت إضافة كلية جديدة">
+                    </div>
+                    <div class="form-group">
+                        <label for="major-title">اسم التخصص</label>
+                        <input type="text" id="major-title" placeholder="مثال: هندسة معمارية">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group align-end">
+                        <button type="submit" class="btn-add">إضافة / حفظ التخصص</button>
+                    </div>
+                </div>
+            </form>
+
+            <table class="data-table mt-20" id="collegeMajorTable">
+                <thead>
+                    <tr>
+                        <th>الكلية</th>
+                        <th>التخصص</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- 3. إدارة صفحة "حول الجامعة" والشهادات والإنجازات (حسب الصورة الثالثة) -->
+        <section class="card-section">
+            <div class="card-header">
+                <h3>🏆 إدارة صفحة (حول الجامعة) والاعتمادات والشهادات</h3>
+            </div>
+
+            <!-- أجهزة الأرقام والإنجازات الرئيسية -->
+            <h4 class="sub-title">1. الأرقام والإنجازات الرئيسية (Stats Cards):</h4>
+            <form class="settings-form mb-20" id="aboutStatsForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stat-1">الإنجاز 1 (مثال: المركز 3)</label>
+                        <input type="text" id="stat-1" value="المركز 3 - محلياً في جودة التعليم العالي">
+                    </div>
+                    <div class="form-group">
+                        <label for="stat-2">الإنجاز 2 (مثال: المركز 10)</label>
+                        <input type="text" id="stat-2" value="المركز 10 - عربياً ضمن الجامعات الأكثر إبتكاراً">
+                    </div>
+                    <div class="form-group">
+                        <label for="stat-3">الإنجاز 3 (مثال: 100%)</label>
+                        <input type="text" id="stat-3" value="100% - اعتماد أكاديمي ورسمي لكافة الكليات">
+                    </div>
+                </div>
+                <button type="submit" class="btn-save">حفظ الإحصائيات</button>
+            </form>
+
+            <hr class="divider">
+
+            <!-- إضافة وتعديل الشهادات والأوسمة -->
+            <h4 class="sub-title">2. إضافة / تعديل الاعتمادات والشهادات الأكاديمية:</h4>
+            <form class="settings-form" id="certificateForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cert-title">عنوان الشهادة / الاعتماد</label>
+                        <input type="text" id="cert-title" placeholder="مثال: الاعتماد الأكاديمي الرسمي">
+                    </div>
+                    <div class="form-group">
+                        <label for="cert-desc">الوصف النازل للشهادة</label>
+                        <input type="text" id="cert-desc" placeholder="مثال: ترخيص واعتراف رسمي كامل لكافة كليات وبرامج الجامعة من وزارة التعليم العالي.">
+                    </div>
+                    <div class="form-group">
+                        <label for="cert-image">صورة الشهادة</label>
+                        <input type="file" id="cert-image" accept="image/*">
+                    </div>
+                    <div class="form-group align-end">
+                        <button type="submit" class="btn-add">إضافة شهادة</button>
+                    </div>
+                </div>
+            </form>
+
+            <table class="data-table mt-20" id="certificateTable">
+                <thead>
+                    <tr>
+                        <th>عنوان الشهادة</th>
+                        <th>تفاصيل الشهادة والوصف</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+    </main>
+<!--
+    <script>
+        const defaultConfig = {
+            dollarRate: 850,
+            registrationDates: {
+                startDate: '2026-08-15',
+                endDate: '2026-10-10',
+                status: 'active'
+            },
+            colleges: {
+                engineering: { label: 'كلية الهندسة', majors: ['هندسة مدنية', 'هندسة معمارية', 'هندسة كهربائية', 'تقنية معلومات', 'أمن سيبراني'] },
+                medicine: { label: 'كلية الطب', majors: ['طب بشري', 'طب أسنان', 'صيدلة'] },
+                business: { label: 'كلية العلوم الإدارية', majors: ['إدارة أعمال', 'محاسبة', 'التسويق الرقمي'] }
+            },
+            about: {
+                title: 'عن جامعة السناني',
+                intro: 'صرح أكاديمي رائد يسعى لبناء المستقبل بالمعرفة والتقنية، وتأهيل كوادر احترافية وفق أعلى المعايير العالمية.',
+                visionTitle: 'رؤيتنا',
+                visionText: 'أن نكون ضمن أفضل الجامعات والأكاديميات محلياً وإقليمياً في جودة التعليم والبحث العلمي.',
+                missionTitle: 'رسالتنا',
+                missionText: 'تقديم برامج أكاديمية متميزة تواكب متطلبات سوق العمل المتجددة عبر بيئة تعليمية محفزة للابتكار.',
+                goalTitle: 'أهدافنا',
+                goalText: 'تأهيل كوادر متميزة في جميع الكليات، ودعم مشاريع الابتكار والتطوير المباشر.',
+                stats: [
+                    { value: 'المركز 3', text: 'محلياً في جودة التعليم العالي' },
+                    { value: 'المركز 10', text: 'عربياً ضمن الجامعات الأكثر ابتكاراً' },
+                    { value: '100%', text: 'اعتماد أكاديمي ورسمي لكافة الكليات' }
+                ],
+                certificates: [
+                    { title: 'الاعتماد الأكاديمي الرسمي', desc: 'ترخيص واعتراف رسمي كامل لكافة كليات وبرامج الجامعة من وزارة التعليم العالي.', image: '../picture/cert_accreditation.png' },
+                    { title: 'المركز الثالث محلياً', desc: 'شهادة التميز والجودة الأكاديمية في مجالات الهندسة وتكنولوجيا المعلومات.', image: '../picture/cert_ranking.png' },
+                    { title: 'شهادة الجودة العالمية ISO 9001', desc: 'اعتماد نظام إدارة الجودة الأكاديمية والتطبيق الإداري للخدمات الطلابية.', image: '../picture/cert_iso.png' },
+                    { title: 'درع التميز في الابتكار البرمجي', desc: 'جائزة التميز في تطوير الأنظمة البرمجية والبنية التحتية التكنولوجية.', image: '../picture/trophy_innovation.png' }
+                ]
+            }
+        };
+
+        async function loadConfig() {
+            try {
+                const response = await fetch('/api/config');
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.config) {
+                        localStorage.setItem('universityAdmissionConfig', JSON.stringify(result.config));
+                        return result.config;
+                    }
+                }
+            } catch (error) {
+                console.warn('فشل في جلب إعدادات الخادم، سيتم استخدام البيانات المحلية:', error);
+            }
+
+            const stored = localStorage.getItem('universityAdmissionConfig');
+            if (!stored) {
+                localStorage.setItem('universityAdmissionConfig', JSON.stringify(defaultConfig));
+                return JSON.parse(JSON.stringify(defaultConfig));
+            }
+            try {
+                return { ...defaultConfig, ...JSON.parse(stored) };
+            } catch {
+                localStorage.setItem('universityAdmissionConfig', JSON.stringify(defaultConfig));
+                return JSON.parse(JSON.stringify(defaultConfig));
+            }
+        }
+
+        async function saveConfig(config) {
+            localStorage.setItem('universityAdmissionConfig', JSON.stringify(config));
+            try {
+                const response = await fetch('/api/config', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.message || 'فشل حفظ الإعدادات');
+                }
+                return result.config || config;
+            } catch (error) {
+                console.warn('تعذر حفظ التهيئة في الخادم:', error);
+                return config;
+            }
+        }
+
+        async function populateDates() {
+            const config = await loadConfig();
+            document.getElementById('start-date').value = config.registrationDates.startDate;
+            document.getElementById('end-date').value = config.registrationDates.endDate;
+            document.getElementById('enroll-status').value = config.registrationDates.status;
+            document.getElementById('dollar-rate').value = config.dollarRate || 850;
+        }
+
+        async function renderCollegeTable() {
+            const config = await loadConfig();
+            const tableBody = document.querySelector('#collegeMajorTable tbody');
+            tableBody.innerHTML = '';
+            Object.entries(config.colleges || {}).forEach(([key, college]) => {
+                (college.majors || []).forEach(major => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${college.label || college.name || key}</td>
+                        <td>${major}</td>
+                        <td>
+                            <button type="button" class="btn-edit" data-key="${key}" data-major="${major}">تعديل</button>
+                            <button type="button" class="btn-delete" data-key="${key}" data-major="${major}">حذف</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            });
+        }
+
+        async function renderCertificateTable() {
+            const config = await loadConfig();
+            const tableBody = document.querySelector('#certificateTable tbody');
+            const certs = config.about.certificates || [];
+            tableBody.innerHTML = certs.map((cert, index) => `
+                <tr>
+                    <td>${cert.title}</td>
+                    <td>${cert.desc}</td>
+                    <td>
+                        <button type="button" class="btn-edit" data-index="${index}">تعديل</button>
+                        <button type="button" class="btn-delete" data-index="${index}">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadAboutEditValues() {
+            const config = await loadConfig();
+            const stats = config.about.stats || [];
+            document.getElementById('stat-1').value = stats[0]?.text || 'المركز 3 - محلياً في جودة التعليم العالي';
+            document.getElementById('stat-2').value = stats[1]?.text || 'المركز 10 - عربياً ضمن الجامعات الأكثر إبتكاراً';
+            document.getElementById('stat-3').value = stats[2]?.text || '100% - اعتماد أكاديمي ورسمي لكافة الكليات';
+        }
+
+        document.getElementById('admissionDatesForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const config = await loadConfig();
+            config.registrationDates = {
+                startDate: document.getElementById('start-date').value,
+                endDate: document.getElementById('end-date').value,
+                status: document.getElementById('enroll-status').value
+            };
+            await saveConfig(config);
+            alert('تم حفظ مواعيد القبول بنجاح');
+        });
+
+        document.getElementById('dollarRateForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const config = await loadConfig();
+            config.dollarRate = Number(document.getElementById('dollar-rate').value || 850);
+            await saveConfig(config);
+            alert('تم تحديث سعر صرف الدولار بنجاح');
+        });
+
+        document.getElementById('collegeMajorForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const config = await loadConfig();
+            const selectedCollegeKey = document.getElementById('college-name').value;
+            const customCollegeName = document.getElementById('college-custom-name').value.trim();
+            const majorTitle = document.getElementById('major-title').value.trim();
+
+            if (!majorTitle) {
+                alert('يرجى إدخال اسم التخصص');
+                return;
+            }
+
+            const finalCollegeKey = customCollegeName ? customCollegeName.replace(/\s+/g, '-').toLowerCase() : selectedCollegeKey;
+            const finalCollegeLabel = customCollegeName || config.colleges[selectedCollegeKey]?.label || 'كلية جديدة';
+
+            if (!config.colleges[finalCollegeKey]) {
+                config.colleges[finalCollegeKey] = { label: finalCollegeLabel, majors: [] };
+            }
+
+            if (!config.colleges[finalCollegeKey].majors.includes(majorTitle)) {
+                config.colleges[finalCollegeKey].majors.push(majorTitle);
+            }
+
+            await saveConfig(config);
+            await renderCollegeTable();
+            document.getElementById('major-title').value = '';
+            document.getElementById('college-custom-name').value = '';
+            alert('تم حفظ التخصص بنجاح');
+        });
+
+        document.getElementById('aboutStatsForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const config = await loadConfig();
+            config.about.stats = [
+                { value: 'المركز 3', text: document.getElementById('stat-1').value || 'المركز 3 - محلياً في جودة التعليم العالي' },
+                { value: 'المركز 10', text: document.getElementById('stat-2').value || 'المركز 10 - عربياً ضمن الجامعات الأكثر إبتكاراً' },
+                { value: '100%', text: document.getElementById('stat-3').value || '100% - اعتماد أكاديمي ورسمي لكافة الكليات' }
+            ];
+            await saveConfig(config);
+            localStorage.setItem('universityAboutData', JSON.stringify(config.about));
+            alert('تم حفظ بيانات الصفحة التعريفية بنجاح');
+        });
+
+        document.getElementById('certificateForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const config = await loadConfig();
+            const title = document.getElementById('cert-title').value.trim();
+            const desc = document.getElementById('cert-desc').value.trim();
+            const fileInput = document.getElementById('cert-image');
+            if (!title || !desc) {
+                alert('يرجى إدخال عنوان الشهادة والوصف');
+                return;
+            }
+
+            let imageUrl = '../picture/cert_accreditation.png';
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                const file = fileInput.files[0];
+                const dataUrl = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = () => reject(new Error('فشل في قراءة الصورة'));
+                    reader.readAsDataURL(file);
+                });
+                imageUrl = dataUrl;
+            }
+
+            config.about.certificates = Array.isArray(config.about.certificates) ? config.about.certificates : [];
+            config.about.certificates.push({
+                title,
+                desc,
+                image: imageUrl
+            });
+
+            const saved = await saveConfig(config);
+            localStorage.setItem('universityAboutData', JSON.stringify((saved && saved.about) || config.about));
+            await renderCertificateTable();
+            document.getElementById('certificateForm').reset();
+            alert('تم إضافة الشهادة بنجاح');
+        });
+
+        document.addEventListener('click', async function (event) {
+            const button = event.target.closest('.btn-delete');
+            if (button) {
+                const config = await loadConfig();
+                const key = button.dataset.key;
+                const major = button.dataset.major;
+                if (key && major) {
+                    config.colleges[key].majors = (config.colleges[key].majors || []).filter(item => item !== major);
+                    await saveConfig(config);
+                    await renderCollegeTable();
+                    alert('تم حذف التخصص بنجاح');
+                }
+                const index = button.dataset.index;
+                if (index !== undefined) {
+                    config.about.certificates.splice(Number(index), 1);
+                    await saveConfig(config);
+                    localStorage.setItem('universityAboutData', JSON.stringify(config.about));
+                    await renderCertificateTable();
+                    alert('تم حذف الشهادة بنجاح');
+                }
+            }
+
+            const editButton = event.target.closest('.btn-edit');
+            if (editButton) {
+                const config = await loadConfig();
+                const key = editButton.dataset.key;
+                const major = editButton.dataset.major;
+                if (key && major) {
+                    const newMajor = prompt('عدل اسم التخصص', major);
+                    if (newMajor && newMajor.trim()) {
+                        const majors = config.colleges[key].majors || [];
+                        const idx = majors.indexOf(major);
+                        if (idx >= 0) majors[idx] = newMajor.trim();
+                        config.colleges[key].majors = majors;
+                        await saveConfig(config);
+                        await renderCollegeTable();
+                    }
+                }
+                const idx = editButton.dataset.index;
+                if (idx !== undefined) {
+                    const certs = config.about.certificates || [];
+                    const current = certs[Number(idx)];
+                    const newTitle = prompt('عدل عنوان الشهادة', current.title || '');
+                    const newDesc = prompt('عدل الوصف', current.desc || '');
+                    if (newTitle && newDesc) {
+                        certs[Number(idx)] = { ...current, title: newTitle, desc: newDesc };
+                        config.about.certificates = certs;
+                        saveConfig(config);
+                        localStorage.setItem('universityAboutData', JSON.stringify(config.about));
+                        renderCertificateTable();
+                    }
+                }
+            }
+        });
+
+        populateDates();
+        renderCollegeTable();
+        renderCertificateTable();
+        loadAboutEditValues();
+    </script>
+-->
+    <script src="../js_admine/student_portal_settings.js"></script>
+</body>
+</html>

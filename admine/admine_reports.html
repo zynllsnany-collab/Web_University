@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+      <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_admine/admine_main.css">
+     <link rel="stylesheet" href="../style_admine/admine_reports.css">
+ </head>
+
+  <body>
+    <header class="admin-navbar">
+        <div class="nav-brand">
+            <h2>جامعة السناني - لوحة المدير</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="admine_main.html">📊 لوحة الإحصائيات</a></li>
+                <li><a href="staff_mgmt.html">👥 إدارة الموظفين </a></li>
+                <li><a href="student_portal_settings.html"> 🎓 اعدادات واجهة الطالب </a></li>
+                <li><a href="admine_reports.html"class="active">📈 التقارير</a></li>
+            </ul>
+        </nav>
+        <div class="user-controls">
+            <span class="user-name"> مرحباً، د. زين السناني </span>
+            <a href="../index.html" class="btn-logout">تسجيل الخروج</a>
+        </div>
+    </header>
+
+
+
+
+   <!--محتوى الصفحة الرئيسية-->
+    <main class="main-container">
+        <div class="page-header">
+            <h1>🔍 مركز التقارير والاستعلامات</h1>
+            <p>توليد وتصدير تقارير القبول والتسجيل الشاملة للعام الأكاديمي</p>
+        </div>
+
+        <section class="card-section">
+            <div class="card-header">
+                <h3>🔍 استخراج تقرير مخصص</h3>
+            </div>
+
+            <form class="report-filter-form" id="reportFilterForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="report-type">نوع التقرير</label>
+                        <select id="report-type">
+                            <option value="all">تقرير عام شامل</option>
+                            <option value="pending">تقرير قيد التدقيق</option>
+                            <option value="accepted">تقرير المقبولين النهائي</option>
+                            <option value="rejected">تقرير المرفوضين</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="college-select">الكلية</label>
+                        <select id="college-select">
+                            <option value="all">جميع الكليات</option>
+                            <option value="it">كلية الهندسة وتكنولوجيا المعلومات</option>
+                            <option value="med">كلية العلوم الطبية</option>
+                            <option value="bus">كلية العلوم الإدارية والمالية</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="major-select">التخصص</label>
+                        <select id="major-select">
+                            <option value="all">جميع التخصصات</option>
+                            <option value="it">تقنية المعلومات</option>
+                            <option value="eng">هندسة مدنية </option>
+                            <option value="bus">هندسة معمارية </option>
+                            <option value="bus">امن سبراني </option>
+                            <option value="bus"> صيدلة </option>
+                            <option value="bus"> طب بشري </option>
+                            <option value="bus"> طب اسنان </option>
+                            <option value="bus">إدارة الأعمال</option>
+                            <option value="bus"> محاسبة</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-from">من تاريخ</label>
+                        <input type="date" id="date-from" value="2026-09-01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-to">إلى تاريخ</label>
+                        <input type="date" id="date-to" value="2026-12-31">
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <button type="submit" class="btn-export btn-show-report">عرض التقرير</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card-section report-results-block" id="reportResultsBlock">
+            <div class="card-header">
+                <h3>📋 نتائج التقرير</h3>
+            </div>
+            <form class="report-results-form" id="reportResultsForm">
+                <div class="report-summary" id="reportSummaryText">عدد النتائج: 0</div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>الكلية</th>
+                                <th>التخصص</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody">
+                            <tr><td colspan="5">اضغط على “عرض التقرير” لإظهار البيانات.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="export-actions report-print-actions">
+                    <button type="button" class="btn-export btn-print" id="printReportBtn">🖨️ طباعة التقرير PDF</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="../js_admine/admine_reports.js"></script>
+</body>
+
+</html>

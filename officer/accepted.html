@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+      <link rel="icon" href="../picture/zain.png">
+      <link rel="stylesheet" href="../style_officer/officer_main.css">
+     <link rel="stylesheet" href="../style_officer/accepted.css">
+</head>
+
+<body>
+
+     <!-- الشريط العلوي الثابت -->
+    <header class="officer-navbar">
+        <div class="nav-brand">
+            <h2>جامعة السناني - بوابة الموظفين</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="officer_main.html">📊 لوحة الإحصائيات</a></li>
+                <li><a href="all_requests.html">📁 كل الطلبات</a></li>
+                <li><a href="new_requests.html">🆕 الطلبات الجدد</a></li>
+                <li><a href="accepted.html" class="active">✅ المقبولين</a></li>
+                <li><a href="rejected.html">❌ المرفوضين</a></li>
+                <li><a href="reports.html">📈 التقارير</a></li>
+            </ul>
+        </nav>
+        <div class="user-controls">
+            <a href="../index.html" class="btn-logout">تسجيل الخروج</a>
+        </div>
+    </header>
+
+    <!-- محتوى صفحة المقبولين -->
+    <main class="main-container">
+        
+        <div class="page-header">
+            <div class="page-title">
+                <h1>قائمة الطلاب المقبولين</h1>
+                <p>إدارة واستعراض كشوفات الطلاب المقبولين في كافة الكليات</p>
+            </div>
+        </div>
+
+        <!-- أدوات البحث والتصفية -->
+        <section class="filter-section">
+            <div class="filter-box">
+                 <select>
+                    <option value="">جميع الكليات</option>
+                    <option value="it"> كلية الهندسة</option>
+                    <option value="eng"> كلية الطب </option>
+                    <option value="bus"> كلية العلوم الادارية </option>
+                </select>
+                 <select>
+                    <option value="">جميع التخصصات </option>
+                    <option value="it">تقنية المعلومات</option>
+                    <option value="eng">هندسة مدنية </option>
+                    <option value="bus">هندسة معمارية </option>
+                    <option value="bus">امن سبراني </option>
+                    <option value="bus"> صيدلة </option>
+                    <option value="bus"> طب بشري </option>
+                    <option value="bus"> طب اسنان </option>
+                    <option value="bus">إدارة الأعمال</option>
+                    <option value="bus"> محاسبة</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- جدول المقبولين -->
+        <section class="content-section">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>اسم الطالب</th>
+                        <th>التخصص المقبول فيه</th>
+                        <th>المعدل</th>
+                        <th>تاريخ القبول</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="7">جارٍ تحميل البيانات...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="../js_officer/officer_dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+
+        /* تنسيق أنيق ومرتب لمربعات إضافة موظف جديد */
+        .add-staff-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            align-items: end;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .form-field input {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+            background-color: #f8fafc;
+        }
+
+        .form-field input:focus {
+            border-color: #0284c7;
+            background-color: #fff;
+        }
+
+        .btn-submit-staff {
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            height: 41px;
+        }
+
+        .btn-submit-staff:hover {
+            background-color: #15803d;
+        }

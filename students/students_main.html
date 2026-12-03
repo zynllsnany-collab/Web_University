@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    
+ <head> 
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_students/main.css">
+ </head>
+
+ <body>
+    <header>
+        <nav class="nav">
+            <ul class="nav_link">
+                <li><a href="students_main.html"class="active">  الرئيسية </a> </li>
+                <li><a href="log_in.html"> التسجيل </a>  </li>
+                <li><a href="colleges.html"> الكليات</a> </li>
+                <li><a href="inquiry.html"> الاستعلام</a>  </li>
+                <li><a href="about.html"> حول </a>       </li>
+            </ul>
+        </nav>
+
+        <h1 id="z"> بوابتك نحو التميز الأكاديمي والنجاح المهني </h1>
+       
+        <img src="../picture/zai.jpg" width="1513" height="600" alt="جامعة السناني " >
+       
+        <div class="za">
+            <div class="card">
+                <span class="icon"> 📅  </span>
+                <h3> مواعيد القبول والتسجيل للعام الدراسي الجديد </h3>
+            </div>
+
+         <div class="dates">
+            <div class="date-box">
+                <span class="lable"> تاريخ بدء القبول :</span>
+                <span class="date" id="startDateText"> 2026/8/15 </span>
+            </div>
+
+            <div class="divider"> إلى </div>
+
+            <div class="date-box">
+                <span class="lable"> تاريخ انتهاء القبول :</span>
+                <span class="date" id="endDateText"> 2026/10/10 </span>
+            </div>
+         </div>
+
+         <div class=" status" id="statusText">
+           🟢 التسجيل متاح حالياً 
+         </div>
+        </div>
+    </header>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1> بوابة القبول والتسجيل عن بعد </h1>
+            <p> ابدأ رحلتك الأكاديمية وجمع مستنداتك وقم بالتقديم بسهوله من مكانك دون الحاجه لزيارة الحرم الجامعي </p>
+            <a href="log_in.html" class="btn-primary"> قدم طلبك الان </a>
+        </div>
+    </section>
+
+    <section class="steps-section">
+
+        <h2> خطوات التقديم الألكتروني </h2>
+        <div class="steps-container">
+            <div class="steps-card">
+                <div class="steps-num"> 1 </div>
+                <h3> تعبئة البيانات </h3>
+                <p> قم بملئ النموذج بالبيانات الشخصيه والأكاديمية واختيار التخصص </p>
+            </div>
+            <div class="steps-card">
+                <div class="steps-num"> 2 </div>
+                <h3> رفع المستندات </h3> 
+                <p> ارفع نسخة واضحه من شهادة الثانوية والوثائق المطلوبة </p>
+            </div>
+            <div class="steps-card">
+                <div class="steps-num"> 3 </div>
+                <h3> مراجعة الطلب </h3>
+                <p> تقوم لجنة القبول بمراجعة بياناتك والتحقق من الشروط </p>
+            </div>
+            <div class="steps-card">
+                <div class="steps-num"> 4 </div>
+                <h3> استلام النتيجة </h3>
+                <p> يمكنك الاستعلام عن حالة طلبك مباشرة عبر البحث في الاسم في الاستعلام </p>
+            </div>
+        </div>
+    </section>
+<!--
+    <script>
+        const defaultDateConfig = {
+            registrationDates: {
+                startDate: '2026-08-15',
+                endDate: '2026-10-10',
+                status: 'active'
+            }
+        };
+
+        async function loadDateConfig() {
+            try {
+                const response = await fetch('/api/config');
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.config && result.config.registrationDates) {
+                        localStorage.setItem('universityAdmissionConfig', JSON.stringify(result.config));
+                        return result.config;
+                    }
+                }
+            } catch (error) {
+                console.warn('تعذر تحميل بيانات التواريخ من الخادم:', error);
+            }
+
+            const saved = localStorage.getItem('universityAdmissionConfig');
+            if (!saved) return defaultDateConfig;
+            try {
+                const parsed = JSON.parse(saved);
+                return parsed.registrationDates ? parsed : defaultDateConfig;
+            } catch {
+                return defaultDateConfig;
+            }
+        }
+
+        function formatDate(value) {
+            if (!value) return '';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return value;
+            return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
+        }
+
+        async function updateMainDates() {
+            const config = await loadDateConfig();
+            const start = document.getElementById('startDateText');
+            const end = document.getElementById('endDateText');
+            const status = document.getElementById('statusText');
+
+            if (start) start.textContent = formatDate(config.registrationDates.startDate);
+            if (end) end.textContent = formatDate(config.registrationDates.endDate);
+
+            if (status) {
+                const statusText = config.registrationDates.status === 'active'
+                    ? '🟢 التسجيل متاح حالياً'
+                    : config.registrationDates.status === 'closed'
+                        ? '🔴 التسجيل مغلق'
+                        : '🟡 قريباً (لم يبدأ بعد)';
+                status.textContent = statusText;
+            }
+        }
+
+        updateMainDates();
+        setInterval(updateMainDates, 15000);
+    </script>
+-->
+    <script src="../js_students/students_main.js"></script>
+
+ </body>
+ 
+</html>

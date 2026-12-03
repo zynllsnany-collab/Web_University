@@ -1,0 +1,14 @@
+{
+  "name": "university-admission-system",
+  "version": "1.0.0",
+  "description": "University admission system with student and officer interfaces",
+  "main": "BackEnd/server.js",
+  "scripts": {
+    "start": "node BackEnd/server.js",
+    "dev": "node BackEnd/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.24.4"
+  }
+}

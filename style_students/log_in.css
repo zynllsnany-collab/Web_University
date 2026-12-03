@@ -1,0 +1,176 @@
+/* الشكل الكامل */
+.form{
+   
+    width: 58%;
+    height: 100%;
+    padding: 0 20px;
+    border: 1px solid rgb(89, 89, 90);
+    border-radius: 15px;
+    outline: none;
+    box-sizing: border-box;
+    margin: 10px auto;
+    background-color: #b1c8e5;
+}
+
+ /* النص العلوي */
+.s1{
+    color: black;
+    line-height: 0.5;
+    text-align: center;
+    padding: 10px 10px ;
+    padding: 20px;
+}
+
+/* الاسم   الكليه   التخصص*/
+.big{
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 30px;
+    border: 1px solid black;
+    border-radius: 50px;
+    box-sizing: border-box;
+}
+/*شكل الحقل عند النقر عليه */
+.big:hover{
+    border-color: black;
+    box-shadow: 0 0 50px black;
+}
+
+/* بقية الحقول */
+.small{
+
+    width: 30%;
+    padding: 15px;
+    margin-bottom: 30px;
+    border: 1px solid black;
+    border-radius: 50px;
+    box-sizing: border-box;
+
+}
+
+/*شكل الحقل عند النقر عليه */
+.small:hover{
+    border-color: black;
+    box-shadow: 0 0 50px black;
+}
+
+/* تنسيق الحقول السته*/
+/* 1. إجبار الحاوية على عرض صف من عمودين متساويين */
+.form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important; /* حقلين متساويين في السطر */
+  gap: 15px !important;                      /* مسافة بين الحقلين */
+  margin-bottom: 15px !important;
+  width: 100% !important;
+}
+
+/* 2. ترتيب العناصر داخل الحقل رأسياً (العنوان ثم المربع) */
+.form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+}
+
+/* 3. تثبيت الـ Label في الأعلى واليمين */
+.form-row label.a,
+.form-group label {
+  display: block !important;
+  width: 100% !important;
+  text-align: right !important;
+  margin-bottom: 5px !important;
+  position: static !important;
+  transform: none !important;
+  float: none !important;
+}
+
+/* 4. إجبار المربع على ملء نصف السطر المخصص له */
+.form-group input,
+.form-group select {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* إخفاء أي وسوم br داخل الصف حتى لا تخرب الشبكة */
+.form-row br {
+  display: none !important;
+}
+
+
+
+
+
+/* 1. جعل الحقلين في سطر واحد جنبًا إلى جنب */
+.file-upload-row {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 20px; /* مسافة فاصلة بين المربعين */
+  width: 100%;
+  margin-bottom: 20px;
+  direction: rtl;
+}
+
+/* 2. توزيع المساحة بالتساوي وتوجيه العناصر لليمين */
+.file-upload-group {
+  flex: 1;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100%;
+}
+
+/* 3. تثبيت عنوان الـ label في الأعلى واليمين */
+.file-upload-group label.a {
+  display: block !important;
+  width: 100% !important;
+  text-align: right !important;
+  margin-bottom: 8px !important;
+  font-weight: bold;
+  color: black;
+  font-size: 14px;
+}
+
+/* 4. تحويل مربع اختيار الملف إلى مستطيل مخطط الحواف */
+.file-upload-group input[type="file"] {
+  width: 100% !important;
+  padding: 40px;
+  border: 2px dashed #575c62; /* حواف مخططة باللون الأزرق */
+  border-radius: 12px;        /* انحناء بسيط للحواف */
+  background-color: #f8f9fa;  /* خلفية رمادية خفيفة */
+  box-sizing: border-box !important;
+  cursor: pointer;
+  direction: rtl;
+  font-size: 13px;
+  color: #555;
+  transition: all 0.2s ease-in-out;
+}
+
+/* تأثير جميل عند مرور الماوس فوق المربع المخطط */
+.file-upload-group input[type="file"]:hover {
+  background-color: #eef5ff;
+   box-shadow: 0 0 50px black;
+}
+
+
+/*زر الارسال */
+
+/* 2. تنسيق الزر نفسه لفرضه على كامل العرض */
+.f input[type="submit"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+    padding: 15px 0 !important;
+    background-color: rgb(72, 135, 223);
+    color: black;
+    border: 2px solid black;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    box-sizing: border-box !important;
+    margin: 10px 0 !important;
+}
+
+/*لون الزر عند وضع المؤشر عليه */
+input[type="submit"]:hover {
+    background-color: rgb(91, 81, 101);
+}

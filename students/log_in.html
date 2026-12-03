@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+    <meta name="Keywords" content="تسجيل , قبول ">
+    <meta name="author" content="Enginer zain">
+    <title> تسجيل وقبول </title>
+    <link rel="icon" href="../picture/zain.png">
+    <link rel="stylesheet" href="../style_students/main.css">
+    <link rel="stylesheet" href="../style_students/log_in.css">
+</head>
+<body>
+
+    <header>
+        <nav class="nav">
+            <ul class="nav_link">
+                <li><a href="students_main.html"> الرئيسية </a></li>
+                <li><a href="log_in.html"class="active"> التسجيل </a></li>
+                <li><a href="colleges.html"> الكليات</a></li>
+                <li><a href="inquiry.html"> الاستعلام</a></li>
+                <li><a href="about.html"> حول </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="form">
+        <form class="form_1" id="studentForm" novalidate>
+            <div class="s1">
+                <h1>بوابة تقديم طلبات القبول عن بُعد</h1>
+                <h4>يرجى ملء كافة البيانات التاليه بدقه لتقديم طلب التحاقك بالجامعه </h4>
+            </div>
+
+            <label class="a" for="studentName"> الاسم الرباعي الكامل :</label>
+            <input type="text" class="big" id="studentName" name="student_name" required placeholder="ادخل اسمك الكامل">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="a" for="studentNumber"> رقم الهوية الوطنية /جواز السفر :</label>
+                    <input type="number" class="small" id="studentNumber" name="student_number" required placeholder="رقم الهوية الفريد">
+                </div>
+
+                <div class="form-group">
+                    <label class="a" for="studentEmail"> البريد الألكتروني:</label>
+                    <input type="email" class="small" id="studentEmail" name="username" required placeholder="username@example.com">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="a" for="studentPhone"> رقم الهاتف :</label>
+                    <input type="tel" class="small" id="studentPhone" name="phone" required placeholder="779931682">
+                </div>
+
+                <div class="form-group">
+                    <label class="a" for="studentNationality"> الجنسية : </label>
+                    <input type="text" class="small" id="studentNationality" name="nationality" required placeholder="مثال: يمني ، سعودي...">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="a" for="studentGender"> الجنس:</label>
+                    <select name="gender" class="small" id="studentGender" required>
+                        <option value="">اختر الجنس</option>
+                        <option value="male"> ذكر </option>
+                        <option value="female"> انثى </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="a" for="studentGrade"> نسبة الثانوية العامة %: </label>
+                    <input type="number" class="small" id="studentGrade" name="grade" required min="0" max="100" step="0.01" placeholder="00.00">
+                </div>
+            </div>
+
+            <label class="a" for="colleges">الكلية:</label>
+            <select name="colleges" class="big" id="colleges" required>
+                <option value="" selected disabled>اختر الكلية...</option>
+            </select>
+
+            <label class="a" for="majors">التخصص الأكاديمي:</label>
+            <select name="majors" class="big" id="majors" disabled required>
+                <option value="">اختر الكلية أولاً...</option>
+            </select>
+
+            <div class="file-upload-row">
+                <div class="file-upload-group">
+                    <label class="a" for="studentIdFile"> صورة بطاقة الهوية /جواز السفر:</label>
+                    <input type="file" id="studentIdFile" name="myfile">
+                </div>
+
+                <div class="file-upload-group">
+                    <label class="a" for="studentCertificateFile"> نسخة من شهادة الثانوية العامة :</label>
+                    <input type="file" id="studentCertificateFile" name="myfile">
+                </div>
+            </div>
+
+            <div class="f">
+                <input type="submit" value="ارسل الطلب">
+            </div>
+        </form>
+    </section>
+
+    <script src="../js_students/log_in.js"></script>
+</body>
+</html>

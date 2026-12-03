@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content=" تسجيل وقبول الاكتروني الى جامعة السناني ">
+     <meta name="Keywords" content="تسجيل , قبول ">
+     <meta name="author" content="Enginer zain">
+     <title> تسجيل وقبول </title>
+     <link rel="icon" href="../picture/zain.png">
+     <link rel="stylesheet" href="../style_admine/login.css">
+ </head>
+ 
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h2>بوابة المدير</h2>
+            <p>الرجاء إدخال بيانات التحقق للوصول للوحة التحكم</p>
+        </div>
+
+        <form class="login-form" id="adminLoginForm" action="#" method="POST">
+            <div class="input-group">
+                <label for="adminName"> الاسم </label>
+                <input type="text" id="adminName" name="adminName" placeholder="أدخل اسم المدير" required autocomplete="off" spellcheck="false" oncopy="return false" oncut="return false" onpaste="return false" oncontextmenu="return false">
+            </div>
+
+            <div class="input-group">
+                <label for="adminEmail">البريد الإلكتروني</label>
+                <input type="email" id="adminEmail" name="adminEmail" placeholder="سيظهر البريد تلقائياً بعد التحقق" readonly autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="input-group">
+                <label for="adminCode">رمز الدخول</label>
+                <input type="password" id="adminCode" name="adminCode" placeholder="أدخل رمز الدخول" required>
+            </div>
+
+            <button type="submit" class="btn-login">تسجيل الدخول</button>
+        </form>
+    </div>
+<!--
+    <script>
+        let adminRecords = [];
+
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminNameInput = document.getElementById('adminName');
+        const adminEmailInput = document.getElementById('adminEmail');
+        const adminCodeInput = document.getElementById('adminCode');
+
+        function clearAdminForm() {
+            adminLoginForm.reset();
+            adminEmailInput.value = '';
+            adminEmailInput.removeAttribute('readonly');
+            adminEmailInput.setAttribute('placeholder', 'سيظهر البريد تلقائياً بعد التحقق');
+        }
+
+        async function loadAdminRecords() {
+            try {
+                const response = await fetch('/api/admin/accounts');
+                if (!response.ok) {
+                    return;
+                }
+                const result = await response.json();
+                adminRecords = result.admins || [];
+            } catch (error) {
+                console.error('Failed to load admin records', error);
+            }
+        }
+
+        adminNameInput.addEventListener('blur', function () {
+            const value = this.value.trim();
+            const matchedAdmin = adminRecords.find(item => item.name === value);
+
+            if (!matchedAdmin) {
+                adminEmailInput.value = '';
+                adminEmailInput.setAttribute('readonly', true);
+                return;
+            }
+
+            adminEmailInput.value = matchedAdmin.email;
+            adminEmailInput.setAttribute('readonly', true);
+        });
+
+        adminNameInput.addEventListener('copy', function (event) {
+            event.preventDefault();
+        });
+        adminNameInput.addEventListener('cut', function (event) {
+            event.preventDefault();
+        });
+        adminNameInput.addEventListener('paste', function (event) {
+            event.preventDefault();
+        });
+
+        adminLoginForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const name = adminNameInput.value.trim();
+            const email = adminEmailInput.value.trim();
+            const code = adminCodeInput.value.trim();
+
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, code })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'بيانات المدير غير صحيحة');
+                }
+
+                sessionStorage.setItem('adminName', result.admin.name);
+                alert('تم تسجيل الدخول بنجاح');
+                clearAdminForm();
+                window.location.href = 'admine_main.html';
+            } catch (error) {
+                alert(error.message || 'حدث خطأ أثناء تسجيل الدخول');
+                clearAdminForm();
+                adminNameInput.focus();
+            }
+        });
+
+        loadAdminRecords();
+    </script>
+-->
+    <script src="../js_admine/login.js"></script>
+
+</body>
+</html>

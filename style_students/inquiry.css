@@ -1,0 +1,192 @@
+ 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b132b;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 40px;
+        }
+
+        /* شريط التنبيه العلوي */
+        .alert-banner {
+            width: 100%;
+            background-color: #1c2541;
+            color: #e0e1dd;
+            text-align: center;
+            padding: 12px;
+            font-size: 15px;
+            border-bottom: 1px solid #3a506b;
+        }
+
+        /* الهيدر وقسم البحث */
+        .header-section {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .university-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #6fffe9;
+        }
+
+        .search-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 70%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #3a506b;
+            background-color: #1c2541;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            background-color: #5bc0be;
+            color: #0b132b;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #6fffe9;
+        }
+
+        /* ورقة بيانات الطالب */
+        .student-card {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-badge.accepted {
+            background-color: #2a9d8f;
+        }
+
+        .status-badge.rejected {
+            background-color: #d9534f;
+        }
+
+        .status-badge.pending {
+            background-color: #f0ad4e;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 30px 20px;
+            color: #e0e1dd;
+        }
+
+        .no-result h2 {
+            margin-bottom: 10px;
+            color: #f7d794;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background-color: #1c2541;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-right: 4px solid #5bc0be;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #a0aab2;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* قسم تواصل معنا */
+        .contact-section {
+            width: 90%;
+            max-width: 800px;
+            background-color: #1c2541;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .contact-title {
+            margin-bottom: 15px;
+            color: #5bc0be;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-item {
+            color: #e0e1dd;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .contact-item:hover {
+            color: #6fffe9;
+        }
+    

@@ -1,0 +1,169 @@
+
+.z{
+    font-weight: bold;
+   text-align: center;
+    padding: 20px;
+    background-color: #9dbde9;
+}
+
+/* تنسيق العنوان الرئيسي */
+.hero-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* تنسيق الوصف */
+.hero-description {
+
+ 
+  font-size: 20px;
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  opacity: 0.95;
+}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 50px;
+    }
+
+    /* الحاوية الرئيسية لكل كلية */
+    .college-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      background-color: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    /* مربع الكلية الرئيسي (في الأعلى) */
+    .college-title {
+      background-color: #1d3557;
+      color: #fff;
+      padding: 15px 40px;
+      border-radius: 8px;
+      font-size: 22px;
+      font-weight: bold;
+      position: relative;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* الخط الرأسي الخارجي من الكلية */
+    .college-title::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 20px;
+      background-color: #457b9d;
+    }
+
+    /* حاوية التخصصات */
+    .majors-wrapper {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      position: relative;
+      margin-top: 20px;
+      padding-top: 20px;
+    }
+
+    /* الخط الأفقي الواصل بين التخصصات */
+    .majors-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 15%;
+      left: 15%;
+      height: 2px;
+      background-color: #457b9d;
+    }
+
+    /* فرع التخصص */
+    .major-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      margin: 0 10px;
+      position: relative;
+    }
+
+    /* الخط الرأسي النازل للتخصص */
+    .major-branch::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 20px;
+      background-color: #457b9d;
+    }
+
+    /* مربع التخصص */
+    .major-card {
+      background-color: #457b9d;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      width: 85%;
+      text-align: center;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+    }
+
+    /* قائمة التفاصيل/المميزات أسفل كل تخصص */
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      width: 85%;
+      position: relative;
+      border-right: 2px solid #457b9d;
+      padding-right: 15px;
+    }
+
+    /* عناصر التفاصيل */
+    .detail-item {
+      background-color: #f8f9fa;
+      color: #1d3557;
+      border: 1px solid #e0e0e0;
+      padding: 8px 12px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      position: relative;
+      font-size: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    /* الخط الجانبي الواصل لكل تفصيلة */
+    .detail-item::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -17px;
+      width: 15px;
+      height: 2px;
+      background-color: #457b9d;
+    }
